@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0b0f14;
+  --panel: #10151c;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --gold: #d4af37;
+}
+
+html, body, #__next { height: 100%; }
+
+body {
+  color: var(--text);
+  background: radial-gradient(1200px 800px at 70% -20%, rgba(212,175,55,0.08), transparent 60%),
+              radial-gradient(1000px 700px at -10% 120%, rgba(108,115,125,0.08), transparent 60%),
+              var(--bg);
+}
+
+/* Subtle grain without video dependency */
+.bg-grain {
+  position: absolute;
+  inset: -50%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.70' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  background-size: 300px 300px;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  animation: grain 12s steps(10) infinite;
+}
+
+.card {
+  @apply rounded-xl border border-white/10 bg-[#0e141b]/80 backdrop-blur-md shadow-xl shadow-black/30;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-lg bg-gradient-to-b from-[#d7c061] to-[#b89521] text-black font-semibold px-5 py-3 hover:shadow-glow transition-shadow;
+}
+
+.input {
+  @apply w-full rounded-lg border border-white/15 bg-[#0c1117] px-4 py-3 text-sm placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-[#d4af37]/40;
+}
+
+.label { @apply text-xs uppercase tracking-wider text-white/50; }
+
+hr.divider {
+  border-color: rgba(255,255,255,0.08);
+}
